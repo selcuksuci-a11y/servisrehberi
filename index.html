@@ -1,1709 +1,1030 @@
-
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Türkiye'nin Teknik Servis Rehberi - SUCİ</title>
+<meta name="description" content="SUCİ Türkiye Teknik Servis Rehberi ile telefon, tablet, bilgisayar, kulaklık, televizyon, beyaz eşya ve diğer cihaz markalarının teknik servis bilgilerine ulaşın.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://selcuksuci-a11y.github.io/servisrehberi/">
+
+<meta property="og:title" content="Türkiye'nin Teknik Servis Rehberi - SUCİ">
+<meta property="og:description" content="Markanı ve cihaz kategorini seç, teknik servis rehberine kolayca ulaş.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://selcuksuci-a11y.github.io/servisrehberi/">
 
 <style>
-
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f6f8;
-    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #243047;
+    background: #f1f5fb;
 }
 
-header {
-    background: #111827;
+a {
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.top-header {
+    background: linear-gradient(135deg, #102c50, #176b87);
     color: white;
+    padding: 30px 18px 34px;
     text-align: center;
-    padding: 25px 15px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 28px;
+.logo {
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
 }
 
-header p {
-    margin: 8px 0 0;
+.logo span {
+    color: #7ee4d0;
+}
+
+.header-subtitle {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.header-description {
+    max-width: 760px;
+    margin: 12px auto 0;
+    line-height: 1.6;
+    color: #e4f3fa;
     font-size: 15px;
 }
 
 .container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 20px;
+    width: min(1160px, 94%);
+    margin: 24px auto;
 }
 
 .welcome {
     background: white;
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 20px;
+    border-radius: 16px;
+    padding: 23px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 5px 18px rgba(20, 48, 80, .07);
+    margin-bottom: 22px;
 }
 
-.welcome h2 {
-    margin-top: 0;
+.welcome h1 {
+    color: #123d61;
+    font-size: 25px;
+    margin: 0 0 10px;
 }
 
-.search-box {
-    margin: 20px 0;
+.welcome p {
+    color: #526176;
+    line-height: 1.6;
+    margin: 0;
 }
 
-.search-box input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    font-size: 16px;
+.section-title {
+    text-align: center;
+    color: #123d61;
+    font-size: 23px;
+    margin: 30px 0 17px;
 }
 
-.filter-section {
-    margin-top: 30px;
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 25px;
 }
 
-.filter-section h2 {
-    background: #111827;
+.quick-link {
+    display: block;
+    padding: 17px 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
     color: white;
-    padding: 14px;
-    border-radius: 10px;
+    background: linear-gradient(135deg, #176b87, #218b9c);
+    box-shadow: 0 4px 12px rgba(20, 65, 95, .12);
+    transition: .2s;
+}
+
+.quick-link:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.search-panel {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 22px 0;
+    box-shadow: 0 5px 18px rgba(20, 48, 80, .07);
+}
+
+.search-panel h2 {
+    text-align: center;
+    color: #123d61;
+    margin: 0 0 15px;
     font-size: 21px;
+}
+
+.search-input {
+    width: 100%;
+    border: 2px solid #d9e4ef;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    outline: none;
+    background: #fbfdff;
+}
+
+.search-input:focus {
+    border-color: #1686a0;
+    box-shadow: 0 0 0 3px rgba(22, 134, 160, .12);
+}
+
+.search-note {
+    color: #68788c;
+    text-align: center;
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.category-card {
+    border: 0;
+    border-radius: 14px;
+    padding: 21px 12px;
+    min-height: 118px;
+    cursor: pointer;
+    text-align: center;
+    color: #173b5b;
+    background: white;
+    box-shadow: 0 4px 15px rgba(20, 48, 80, .07);
+    transition: .2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    background: #e7f7f8;
+    box-shadow: 0 7px 18px rgba(20, 48, 80, .12);
+}
+
+.category-icon {
+    display: block;
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.category-name {
+    display: block;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.category-count {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+#brandSection,
+#searchSection {
+    display: none;
+}
+
+.brand-header {
+    background: linear-gradient(135deg, #123d61, #16849a);
+    color: white;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.brand-header h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.brand-header p {
+    margin: 0;
+    color: #e1f5fa;
+}
+
+.back-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 16px 0;
+}
+
+.back-button {
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 17px;
+    background: #e2edf5;
+    color: #174565;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.back-button:hover {
+    background: #cce4ef;
+}
+
+.query-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.query-button {
+    display: block;
+    text-align: center;
+    padding: 14px 10px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    background: #17856f;
+}
+
+.query-button.status {
+    background: #286da2;
 }
 
 .brand-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
 }
 
 .brand-card {
-    display: block;
-    text-decoration: none;
-    color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65px;
+    text-align: center;
+    padding: 13px;
     background: white;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    transition: 0.2s;
+    border: 1px solid #e1e9f1;
+    border-radius: 11px;
+    color: #174565;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(20, 48, 80, .05);
+    transition: .2s;
 }
 
 .brand-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    background: #e8f7f7;
+    border-color: #75c7c8;
+    transform: translateY(-2px);
 }
 
-.brand-card .icon {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.brand-card h3 {
-    margin: 0 0 8px;
-    font-size: 18px;
-}
-
-.brand-card p {
-    margin: 0;
-    color: #666;
-    font-size: 14px;
-}
-
-/* ================================================= */
-/* TÜRKİYE TEKNİK SERVİS REHBERİ SEO BAĞLANTISI */
-/* ================================================= */
-
-.seo-guide-section {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.seo-guide-section h2 {
-    margin: 0 0 10px;
-    font-size: 21px;
-}
-
-.seo-guide-section p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.seo-guide-button {
-    display: inline-block;
-    background: #111827;
-    color: white;
-    text-decoration: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.seo-guide-button:hover {
-    background: #374151;
-}
-
-/* ================================================= */
-/* GARANTİ & CİHAZ SORGULAMA MERKEZİ */
-/* ================================================= */
-
-.sorgulama-section {
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px 0 30px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    border: 1px solid #e5e7eb;
-}
-
-.sorgulama-section h2 {
-    margin: 0 0 10px;
-    font-size: 21px;
-}
-
-.sorgulama-section p {
-    margin: 0 0 15px;
-    color: #666;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.sorgulama-button {
-    display: inline-block;
-    text-decoration: none;
-    background: #111827;
-    color: white;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.sorgulama-button:hover {
-    background: #374151;
-}
-
-/* ================================================= */
-
-#resultCount {
-    margin-top: 10px;
-    color: #555;
-    font-size: 14px;
-}
-
-#noResult {
-    display: none;
-    background: white;
-    padding: 20px;
+.search-result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px;
     border-radius: 10px;
+    background: white;
+    color: #174565;
+    border: 1px solid #e1e9f1;
+    box-shadow: 0 3px 10px rgba(20, 48, 80, .05);
+}
+
+.search-result-card strong {
+    font-size: 15px;
+}
+
+.search-result-card small {
+    color: #718096;
+}
+
+.no-result {
+    display: none;
+    background: #fff5e9;
+    color: #8b5421;
+    border-radius: 10px;
+    padding: 17px;
     text-align: center;
+    margin-top: 15px;
+}
+
+.seo-section {
+    background: white;
+    border-radius: 15px;
+    padding: 24px;
+    margin: 30px 0;
+    box-shadow: 0 5px 18px rgba(20, 48, 80, .06);
+}
+
+.seo-section h2 {
+    color: #123d61;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.seo-section h3 {
+    color: #176b87;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.seo-section p {
+    color: #536277;
+    line-height: 1.75;
+    font-size: 14px;
+}
+
+.seo-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.seo-card {
+    background: #f0f7fb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.seo-card h3 {
+    margin-top: 0;
+}
+
+.independent-note {
+    background: #fff8e9;
+    border-left: 4px solid #e5a83d;
+    padding: 15px;
+    border-radius: 8px;
+    color: #68552d;
+    line-height: 1.6;
+    font-size: 13px;
     margin-top: 20px;
 }
 
-footer {
+.footer {
+    background: #102c50;
+    color: #e6f0f8;
+    padding: 28px 16px;
     text-align: center;
-    padding: 25px 15px;
-    margin-top: 40px;
-    background: #111827;
-    color: white;
-    font-size: 14px;
+    margin-top: 35px;
 }
 
-</style>
+.footer-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
 
+.footer p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c8d9e8;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    margin: 18px auto;
+    max-width: 850px;
+}
+
+.footer-links a {
+    color: #a9e9e0;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .category-grid,
+    .brand-grid,
+    .seo-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 36px;
+    }
+
+    .welcome h1 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 390px) {
+    .category-grid,
+    .brand-grid,
+    .seo-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .query-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-
-<h1>Türkiye'nin Teknik Servis Rehberi</h1>
-
-<p>🦦 SUCİ</p>
-
+<header class="top-header">
+    <div class="logo">🦦 SUCİ</div>
+    <div class="header-subtitle">Türkiye'nin Teknik Servis Rehberi</div>
+    <p class="header-description">
+        Cihaz kategorinizi ve markanızı seçerek teknik servis rehberine kolayca ulaşın.
+        Garanti ve cihaz sorgulama işlemleriniz için ilgili bağlantıları kullanın.
+    </p>
 </header>
 
-<div class="container">
+<main class="container">
 
-<div class="welcome">
-
-<h2>SUCİ’ye Hoş Geldiniz</h2>
-
-<p>
-Türkiye genelindeki teknik servis noktalarını
-kolayca bulabileceğiniz servis rehberi.
-</p>
-
-</div>
-
-<div class="search-box">
-
-<input
-type="text"
-id="mainSearch"
-placeholder="Marka veya servis ara..."
-onkeyup="filterMainPage()">
-
-<div id="resultCount"></div>
-
-</div>
-
-<!-- TÜRKİYE TEKNİK SERVİS REHBERİ SEO BAĞLANTISI -->
-
-<section class="seo-guide-section">
-
-<h2>🇹🇷 Türkiye’nin Teknik Servis Rehberi</h2>
-
-<p>
-Telefon, tablet, bilgisayar, televizyon, beyaz eşya
-ve diğer cihaz kategorileri için SUCİ teknik servis
-rehberini keşfedin.
-</p>
-
-<a
-href="TurkiyeTeknikServisRehberi.html"
-class="seo-guide-button">
-
-Türkiye Teknik Servis Rehberini Keşfet →
-
-</a>
-
+<section class="welcome">
+    <h1>SUCİ'ye Hoş Geldiniz</h1>
+    <p>
+        Türkiye genelindeki farklı cihaz kategorileri ve markalar için hazırlanan
+        teknik servis rehberini keşfedin. Aradığınız markayı bulun ve ilgili
+        servis rehberi sayfasına ulaşın.
+    </p>
 </section>
 
-<!-- GARANTİ & CİHAZ SORGULAMA MERKEZİ -->
+<h2 class="section-title">Sorgulama ve Marka Arama</h2>
 
-<div class="sorgulama-section">
-
-<h2>🔎 Garanti & Cihaz Sorgulama</h2>
-
-<p>
-Markaya göre garanti ve teknik servis durumunu sorgulayın.
-Ayrıca BTK / IMEI sorgulama hizmetine ulaşabilirsiniz.
-</p>
-
-<a
-href="Sorgulama.html"
-class="sorgulama-button">
-
-Sorgulama Merkezine Git →
-
-</a>
-
-</div>
-
-<div id="noResult">
-
-Aradığınız marka bulunamadı.
-
-</div>
-
-<!-- TELEFONLAR -->
-
-<section class="filter-section">
-
-<h2>📱 Telefonlar</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="Apple.html">
-<div class="icon">📱</div>
-<h3>Apple</h3>
-<p>Apple yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Samsung.html">
-<div class="icon">📱</div>
-<h3>Samsung</h3>
-<p>Samsung yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Xiaomi.html">
-<div class="icon">📱</div>
-<h3>Xiaomi</h3>
-<p>Xiaomi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Huawei.html">
-<div class="icon">📱</div>
-<h3>Huawei</h3>
-<p>Huawei yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Oppo.html">
-<div class="icon">📱</div>
-<h3>OPPO</h3>
-<p>OPPO yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Vivo.html">
-<div class="icon">📱</div>
-<h3>Vivo</h3>
-<p>Vivo yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Tekno.html">
-<div class="icon">📱</div>
-<h3>TECNO</h3>
-<p>TECNO yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Reedar.html">
-<div class="icon">📱</div>
-<h3>Reeder</h3>
-<p>Reeder yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Infinix.html">
-<div class="icon">📱</div>
-<h3>Infinix</h3>
-<p>Infinix yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Honor.html">
-<div class="icon">📱</div>
-<h3>HONOR</h3>
-<p>HONOR yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Nothing.html">
-<div class="icon">📱</div>
-<h3>Nothing</h3>
-<p>Nothing yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Motorola.html">
-<div class="icon">📱</div>
-<h3>Motorola</h3>
-<p>Motorola yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="OnePlus.html">
-<div class="icon">📱</div>
-<h3>OnePlus</h3>
-<p>OnePlus yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HMD.html">
-<div class="icon">📱</div>
-<h3>HMD</h3>
-<p>HMD yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="GeneralMobile.html">
-<div class="icon">📱</div>
-<h3>General Mobile</h3>
-<p>General Mobile yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Casper.html">
-<div class="icon">📱</div>
-<h3>Casper</h3>
-<p>Casper yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Omix.html">
-<div class="icon">📱</div>
-<h3>Omix</h3>
-<p>Omix yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Hiking.html">
-<div class="icon">📱</div>
-<h3>Hiking</h3>
-<p>Hiking yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Trident.html">
-<div class="icon">📱</div>
-<h3>Trident</h3>
-<p>Trident yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Oukitel.html">
-<div class="icon">📱</div>
-<h3>Oukitel</h3>
-<p>Oukitel yetkili servisleri</p>
-</a>
-
-</div>
+<section class="quick-links">
+    <a class="quick-link" href="Sorgulama.html">🔎 Garanti Sorgulama</a>
+    <a class="quick-link" href="https://www.turkiye.gov.tr/imei-sorgulama" target="_blank" rel="noopener">📱 BTK / IMEI Sorgulama</a>
+    <a class="quick-link" href="Sorgulama.html">📦 Cihaz Durum Sorgulama</a>
 </section>
 
-<!-- AKILLI SÜPÜRGELER -->
-
-<section class="filter-section">
-
-<h2>🧹 Akıllı Süpürgeler</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="Roboroc.html">
-<div class="icon">🧹</div>
-<h3>Roborock</h3>
-<p>Roborock yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="XiaomiSupurge.html">
-<div class="icon">🧹</div>
-<h3>Xiaomi</h3>
-<p>Xiaomi akıllı süpürge servisleri</p>
-</a>
-
-<a class="brand-card" href="Dreame.html">
-<div class="icon">🧹</div>
-<h3>Dreame</h3>
-<p>Dreame yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Ecovacs.html">
-<div class="icon">🧹</div>
-<h3>Ecovacs</h3>
-<p>Ecovacs yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Philips.html">
-<div class="icon">🧹</div>
-<h3>Philips</h3>
-<p>Philips süpürge servisleri</p>
-</a>
-
-<a class="brand-card" href="iRobot.html">
-<div class="icon">🧹</div>
-<h3>iRobot</h3>
-<p>iRobot yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Dyson.html">
-<div class="icon">🧹</div>
-<h3>Dyson</h3>
-<p>Dyson yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="Kiwi.html">
-<div class="icon">🧹</div>
-<h3>Kiwi</h3>
-<p>Kiwi servisleri</p>
-</a>
-
-</div>
+<section class="search-panel">
+    <h2>🔍 Marka veya Kategori Ara</h2>
+    <input
+        type="search"
+        id="mainSearch"
+        class="search-input"
+        placeholder="Örn: Samsung, Apple, televizyon, klima..."
+        oninput="filterMainPage()"
+        autocomplete="off"
+    >
+    <p class="search-note">Marka veya kategori adını yazarak aradığınız sayfaya ulaşabilirsiniz.</p>
 </section>
 
-<!-- KULAKLIKLAR -->
-
-<section class="filter-section">
-
-<h2>🎧 Kulaklıklar</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="AppleKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Apple</h3>
-<p>Apple kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="SamsungKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Samsung</h3>
-<p>Samsung kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="XiaomiKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Xiaomi</h3>
-<p>Xiaomi kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="JBLKulaklik.html">
-<div class="icon">🎧</div>
-<h3>JBL</h3>
-<p>JBL kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="HuaweiKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Huawei</h3>
-<p>Huawei kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="SonyKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Sony</h3>
-<p>Sony kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="BoseKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Bose</h3>
-<p>Bose kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="AnkerKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Anker / Soundcore</h3>
-<p>Anker ve Soundcore servisleri</p>
-</a>
-
-<a class="brand-card" href="OppoKulaklik.html">
-<div class="icon">🎧</div>
-<h3>OPPO</h3>
-<p>OPPO kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="JabraKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Jabra</h3>
-<p>Jabra kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="BeatsKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Beats</h3>
-<p>Beats kulaklık servisleri</p>
-</a>
-
-<a class="brand-card" href="MarshallKulaklik.html">
-<div class="icon">🎧</div>
-<h3>Marshall</h3>
-<p>Marshall kulaklık servisleri</p>
-</a>
-
-</div>
+<section id="categorySection">
+    <h2 class="section-title">Cihaz Kategorileri</h2>
+    <div class="category-grid" id="categoryGrid"></div>
 </section>
 
-<!-- TABLETLER -->
+<section id="brandSection">
+    <div class="brand-header">
+        <h2 id="selectedCategoryTitle"></h2>
+        <p>Markanızı seçerek teknik servis rehberine ulaşabilirsiniz.</p>
+    </div>
 
-<section class="filter-section">
+    <div class="back-buttons">
+        <button class="back-button" onclick="showCategories()">← Kategorilere Geri Dön</button>
+        <a class="back-button" href="index.html">🏠 SUCİ Ana Sayfa</a>
+    </div>
 
-<h2>📲 Tabletler</h2>
+    <div class="query-buttons">
+        <a class="query-button" href="Sorgulama.html">🔎 Garanti Sorgulama</a>
+        <a class="query-button status" href="Sorgulama.html">📦 Cihaz Durum Sorgulama</a>
+    </div>
 
-<div class="brand-grid">
+    <div class="brand-grid" id="brandGrid"></div>
 
-<a class="brand-card" href="SamsungTablet.html">
-<div class="icon">📲</div>
-<h3>Samsung</h3>
-<p>Samsung tablet yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AppleTablet.html">
-<div class="icon">📲</div>
-<h3>Apple</h3>
-<p>Apple iPad yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="XiaomiTablet.html">
-<div class="icon">📲</div>
-<h3>Xiaomi</h3>
-<p>Xiaomi tablet yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HuaweiTablet.html">
-<div class="icon">📲</div>
-<h3>Huawei</h3>
-<p>Huawei tablet yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="LenovoTablet.html">
-<div class="icon">📲</div>
-<h3>Lenovo</h3>
-<p>Lenovo tablet yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="OppoTablet.html">
-<div class="icon">📲</div>
-<h3>OPPO</h3>
-<p>OPPO tablet yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="TCLTablet.html">
-<div class="icon">📲</div>
-<h3>TCL</h3>
-<p>TCL tablet yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HonorTablet.html">
-<div class="icon">📲</div>
-<h3>Honor</h3>
-<p>Honor tablet yetkili servisleri</p>
-</a>
-
-</div>
+    <div class="back-buttons">
+        <button class="back-button" onclick="showCategories()">← Kategorilere Geri Dön</button>
+        <a class="back-button" href="index.html">🏠 SUCİ Ana Sayfa</a>
+    </div>
 </section>
 
-<!-- AKILLI SAATLER -->
-
-<section class="filter-section">
-
-<h2>⌚ Akıllı Saatler</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="AppleSaat.html">
-<div class="icon">⌚</div>
-<h3>Apple Watch</h3>
-<p>Apple Watch yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SamsungSaat.html">
-<div class="icon">⌚</div>
-<h3>Samsung Watch</h3>
-<p>Samsung Watch yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HuaweiSaat.html">
-<div class="icon">⌚</div>
-<h3>Huawei Watch</h3>
-<p>Huawei Watch yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="XiaomiSaat.html">
-<div class="icon">⌚</div>
-<h3>Xiaomi Watch</h3>
-<p>Xiaomi Watch yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AmazfitSaat.html">
-<div class="icon">⌚</div>
-<h3>Amazfit</h3>
-<p>Amazfit Watch yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="GarminSaat.html">
-<div class="icon">⌚</div>
-<h3>Garmin</h3>
-<p>Garmin Watch servisleri</p>
-</a>
-
-<a class="brand-card" href="HonorSaat.html">
-<div class="icon">⌚</div>
-<h3>Honor</h3>
-<p>Honor Watch servisleri</p>
-</a>
-
-<a class="brand-card" href="OppoSaat.html">
-<div class="icon">⌚</div>
-<h3>OPPO</h3>
-<p>OPPO Watch servisleri</p>
-</a>
-
-<a class="brand-card" href="RealmeSaat.html">
-<div class="icon">⌚</div>
-<h3>realme</h3>
-<p>realme Watch servisleri</p>
-</a>
-
-<a class="brand-card" href="TCLSaat.html">
-<div class="icon">⌚</div>
-<h3>TCL</h3>
-<p>TCL Watch servisleri</p>
-</a>
-
-<a class="brand-card" href="FitbitSaat.html">
-<div class="icon">⌚</div>
-<h3>Fitbit</h3>
-<p>Fitbit Watch servisleri</p>
-</a>
-
-<a class="brand-card" href="MibroSaat.html">
-<div class="icon">⌚</div>
-<h3>Mibro</h3>
-<p>Mibro Watch servisleri</p>
-</a>
-
-<a class="brand-card" href="İmikiSaat.html">
-<div class="icon">⌚</div>
-<h3>İMİKİ</h3>
-<p>İMİKİ Watch servisleri</p>
-</a>
-
-</div>
+<section id="searchSection">
+    <h2 class="section-title">Arama Sonuçları</h2>
+    <div class="brand-grid" id="searchGrid"></div>
+    <div class="no-result" id="noResult">
+        Aradığınız kategori veya marka bulunamadı. Farklı bir kelime deneyebilirsiniz.
+    </div>
 </section>
 
-<!-- AKILLI BİLEKLİKLER -->
+<section class="seo-section">
+    <h2>Türkiye Teknik Servis Rehberi</h2>
 
-<section class="filter-section">
+    <p>
+        SUCİ, farklı elektronik cihaz ve ev aletleri kategorilerinde marka bazlı
+        teknik servis rehberlerine ulaşmayı kolaylaştırmak amacıyla hazırlanmış
+        bağımsız bir bilgilendirme platformudur. Kullanıcılar cihaz kategorisini
+        seçerek ilgili markanın rehber sayfasına ulaşabilir.
+    </p>
 
-<h2>⌚ Akıllı Bileklikler</h2>
+    <div class="seo-cards">
+        <div class="seo-card">
+            <h3>📱 Telefon ve Tablet Servisleri</h3>
+            <p>Telefon ve tablet markalarının teknik servis rehberlerine ulaşın.</p>
+        </div>
+        <div class="seo-card">
+            <h3>💻 Bilgisayar Servisleri</h3>
+            <p>Dizüstü ve masaüstü bilgisayar markalarını inceleyin.</p>
+        </div>
+        <div class="seo-card">
+            <h3>🎧 Kulaklık Servisleri</h3>
+            <p>Kulaklık markalarının servis bilgilerine ulaşın.</p>
+        </div>
+        <div class="seo-card">
+            <h3>⌚ Akıllı Saat ve Bileklik</h3>
+            <p>Giyilebilir teknoloji ürünlerinin marka rehberlerini keşfedin.</p>
+        </div>
+        <div class="seo-card">
+            <h3>🧹 Akıllı Süpürgeler</h3>
+            <p>Robot ve akıllı süpürge markalarının rehberlerini inceleyin.</p>
+        </div>
+        <div class="seo-card">
+            <h3>📺 Televizyon Servisleri</h3>
+            <p>Televizyon markalarına göre servis rehberlerine ulaşın.</p>
+        </div>
+        <div class="seo-card">
+            <h3>🧺 Beyaz Eşya Servisleri</h3>
+            <p>Buzdolabı, çamaşır makinesi ve diğer beyaz eşya markalarını bulun.</p>
+        </div>
+        <div class="seo-card">
+            <h3>❄️ Klima Sistemleri</h3>
+            <p>Klima markalarının teknik servis rehberlerini keşfedin.</p>
+        </div>
+        <div class="seo-card">
+            <h3>🔥 Kombi ve Isıtma</h3>
+            <p>Kombi ve ısıtıcı markalarına yönelik rehberlere ulaşın.</p>
+        </div>
+        <div class="seo-card">
+            <h3>🏠 Küçük Ev Aletleri</h3>
+            <p>Ev ve mutfak aletleri markalarının servis rehberlerini inceleyin.</p>
+        </div>
+        <div class="seo-card">
+            <h3>🔎 Garanti Sorgulama</h3>
+            <p>Garanti ve cihaz sorgulama bağlantılarına ulaşın.</p>
+        </div>
+        <div class="seo-card">
+            <h3>📍 Marka Bazlı Rehber</h3>
+            <p>Kategori ve marka seçerek ilgili bilgilendirme sayfasına geçin.</p>
+        </div>
+    </div>
 
-<div class="brand-grid">
-
-<a class="brand-card" href="XiaomiBileklik.html">
-<div class="icon">⌚</div>
-<h3>Xiaomi</h3>
-<p>Xiaomi Smart Band yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SamsungBileklik.html">
-<div class="icon">⌚</div>
-<h3>Samsung</h3>
-<p>Samsung Galaxy Fit yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HuaweiBileklik.html">
-<div class="icon">⌚</div>
-<h3>HUAWEI</h3>
-<p>Huawei Band yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="PolarBileklik.html">
-<div class="icon">⌚</div>
-<h3>Polar</h3>
-<p>Polar akıllı bileklik servisleri</p>
-</a>
-
-<a class="brand-card" href="GarminBileklik.html">
-<div class="icon">⌚</div>
-<h3>Garmin</h3>
-<p>Garmin akıllı bileklik servisleri</p>
-</a>
-
-<a class="brand-card" href="OppoBileklik.html">
-<div class="icon">⌚</div>
-<h3>OPPO</h3>
-<p>OPPO Band servis ve destek</p>
-</a>
-
-<a class="brand-card" href="AmazfitBileklik.html">
-<div class="icon">⌚</div>
-<h3>Amazfit</h3>
-<p>Amazfit Band servis ve destek</p>
-</a>
-
-<a class="brand-card" href="HonorBileklik.html">
-<div class="icon">⌚</div>
-<h3>HONOR</h3>
-<p>HONOR Akıllı Bileklik servisleri</p>
-</a>
-
-</div>
+    <div class="independent-note">
+        <strong>Bilgilendirme:</strong>
+        SUCİ bağımsız bir teknik servis rehberidir. Listelenen markalar ve kurumlarla
+        doğrudan yetkili servis veya resmi temsilcilik ilişkisi bulunduğu anlamına
+        gelmez. Servis, garanti ve başvuru işlemlerinde ilgili markanın resmi
+        kanallarından doğrulama yapılması önerilir.
+    </div>
 </section>
 
-<!-- KÜÇÜK EV ALETLERİ -->
-
-<section class="filter-section">
-
-<h2>☕ Küçük Ev Aletleri</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="PhilipsKucukEv.html">
-<div class="icon">☕</div>
-<h3>Philips</h3>
-<p>Philips küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="ArzumKucukEv.html">
-<div class="icon">☕</div>
-<h3>Arzum</h3>
-<p>Arzum küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="FakirKucukEv.html">
-<div class="icon">☕</div>
-<h3>Fakir</h3>
-<p>Fakir küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="KaracaKucukEv.html">
-<div class="icon">☕</div>
-<h3>Karaca</h3>
-<p>Karaca küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="TefalKucukEv.html">
-<div class="icon">☕</div>
-<h3>Tefal</h3>
-<p>Tefal küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="BoschKucukEv.html">
-<div class="icon">☕</div>
-<h3>Bosch</h3>
-<p>Bosch küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="SiemensKucukEv.html">
-<div class="icon">☕</div>
-<h3>Siemens</h3>
-<p>Siemens küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="BraunKucukEv.html">
-<div class="icon">☕</div>
-<h3>Braun</h3>
-<p>Braun küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="ArcelikKucukEv.html">
-<div class="icon">☕</div>
-<h3>Arçelik</h3>
-<p>Arçelik küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="BekoKucukEv.html">
-<div class="icon">☕</div>
-<h3>Beko</h3>
-<p>Beko küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="VestelKucukEv.html">
-<div class="icon">☕</div>
-<h3>Vestel</h3>
-<p>Vestel küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="GrundigKucukEv.html">
-<div class="icon">☕</div>
-<h3>Grundig</h3>
-<p>Grundig küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="HomendKucukEv.html">
-<div class="icon">☕</div>
-<h3>Homend</h3>
-<p>Homend küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="KiwiKucukEv.html">
-<div class="icon">☕</div>
-<h3>Kiwi</h3>
-<p>Kiwi küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="SinboKucukEv.html">
-<div class="icon">☕</div>
-<h3>Sinbo</h3>
-<p>Sinbo küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="KorkmazKucukEv.html">
-<div class="icon">☕</div>
-<h3>Korkmaz</h3>
-<p>Korkmaz küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="SchaferKucukEv.html">
-<div class="icon">☕</div>
-<h3>Schafer</h3>
-<p>Schafer küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="DelonghiKucukEv.html">
-<div class="icon">☕</div>
-<h3>De'Longhi</h3>
-<p>De'Longhi küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="KenwoodKucukEv.html">
-<div class="icon">☕</div>
-<h3>Kenwood</h3>
-<p>Kenwood küçük ev aletleri servisleri</p>
-</a>
-
-<a class="brand-card" href="RussellHobbsKucukEv.html">
-<div class="icon">☕</div>
-<h3>Russell Hobbs</h3>
-<p>Russell Hobbs küçük ev aletleri servisleri</p>
-</a>
-
-</div>
-</section>
-
-<!-- BEYAZ EŞYA -->
-
-<section class="filter-section">
-
-<h2>🧊 Beyaz Eşya</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="ArcelikBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Arçelik</h3>
-<p>Arçelik beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BekoBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Beko</h3>
-<p>Beko beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BoschBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Bosch</h3>
-<p>Bosch beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SiemensBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Siemens</h3>
-<p>Siemens beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ProfiloBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Profilo</h3>
-<p>Profilo beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="VestelBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Vestel</h3>
-<p>Vestel beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="RegalBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Regal</h3>
-<p>Regal beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AltusBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Altus</h3>
-<p>Altus beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="GrundigBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Grundig</h3>
-<p>Grundig beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SamsungBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Samsung</h3>
-<p>Samsung beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="LGBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>LG</h3>
-<p>LG beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ElectroluxBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Electrolux</h3>
-<p>Electrolux beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MieleBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Miele</h3>
-<p>Miele beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HooverBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Hoover</h3>
-<p>Hoover beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="CandyBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Candy</h3>
-<p>Candy beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HaierBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Haier</h3>
-<p>Haier beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="GaggenauBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Gaggenau</h3>
-<p>Gaggenau beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="FrankeBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Franke</h3>
-<p>Franke beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="TekaBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Teka</h3>
-<p>Teka beyaz eşya yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MideaBeyazEsya.html">
-<div class="icon">🧊</div>
-<h3>Midea</h3>
-<p>Midea beyaz eşya yetkili servisleri</p>
-</a>
-
-</div>
-</section>
-
-<!-- TELEVİZYONLAR -->
-
-<section class="filter-section">
-
-<h2>📺 Televizyonlar</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="SamsungTV.html">
-<div class="icon">📺</div>
-<h3>Samsung</h3>
-<p>Samsung TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="LGTV.html">
-<div class="icon">📺</div>
-<h3>LG</h3>
-<p>LG TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SonyTV.html">
-<div class="icon">📺</div>
-<h3>Sony</h3>
-<p>Sony TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="PhilipsTV.html">
-<div class="icon">📺</div>
-<h3>Philips</h3>
-<p>Philips TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="TCLTV.html">
-<div class="icon">📺</div>
-<h3>TCL</h3>
-<p>TCL TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="VestelTV.html">
-<div class="icon">📺</div>
-<h3>Vestel</h3>
-<p>Vestel TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ArcelikTV.html">
-<div class="icon">📺</div>
-<h3>Arçelik</h3>
-<p>Arçelik TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BekoTV.html">
-<div class="icon">📺</div>
-<h3>Beko</h3>
-<p>Beko TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="GrundigTV.html">
-<div class="icon">📺</div>
-<h3>Grundig</h3>
-<p>Grundig TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="RegalTV.html">
-<div class="icon">📺</div>
-<h3>Regal</h3>
-<p>Regal TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SunnyTV.html">
-<div class="icon">📺</div>
-<h3>Sunny</h3>
-<p>Sunny TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AxenTV.html">
-<div class="icon">📺</div>
-<h3>Axen</h3>
-<p>Axen TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="OnvoTV.html">
-<div class="icon">📺</div>
-<h3>Onvo</h3>
-<p>Onvo TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="DijitsuTV.html">
-<div class="icon">📺</div>
-<h3>Dijitsu</h3>
-<p>Dijitsu TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ToshibaTV.html">
-<div class="icon">📺</div>
-<h3>Toshiba</h3>
-<p>Toshiba TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="PanasonicTV.html">
-<div class="icon">📺</div>
-<h3>Panasonic</h3>
-<p>Panasonic TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SharpTV.html">
-<div class="icon">📺</div>
-<h3>Sharp</h3>
-<p>Sharp TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="NextTV.html">
-<div class="icon">📺</div>
-<h3>Next</h3>
-<p>Next TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AwoxTV.html">
-<div class="icon">📺</div>
-<h3>Awox</h3>
-<p>Awox TV yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AltusTV.html">
-<div class="icon">📺</div>
-<h3>Altus</h3>
-<p>Altus TV yetkili servisleri</p>
-</a>
-
-</div>
-</section>
-
-<!-- BİLGİSAYARLAR -->
-
-<section class="filter-section">
-
-<h2>💻 Bilgisayarlar</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="ApplePC.html">
-<div class="icon">💻</div>
-<h3>Apple</h3>
-<p>Apple bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AsusPC.html">
-<div class="icon">💻</div>
-<h3>ASUS</h3>
-<p>ASUS bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="LenovoPC.html">
-<div class="icon">💻</div>
-<h3>Lenovo</h3>
-<p>Lenovo bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HPPC.html">
-<div class="icon">💻</div>
-<h3>HP</h3>
-<p>HP bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="DellPC.html">
-<div class="icon">💻</div>
-<h3>Dell</h3>
-<p>Dell bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AcerPC.html">
-<div class="icon">💻</div>
-<h3>Acer</h3>
-<p>Acer bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MSIPC.html">
-<div class="icon">💻</div>
-<h3>MSI</h3>
-<p>MSI bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HuaweiPC.html">
-<div class="icon">💻</div>
-<h3>Huawei</h3>
-<p>Huawei bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SamsungPC.html">
-<div class="icon">💻</div>
-<h3>Samsung</h3>
-<p>Samsung bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="CasperPC.html">
-<div class="icon">💻</div>
-<h3>Casper</h3>
-<p>Casper bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MonsterPC.html">
-<div class="icon">💻</div>
-<h3>Monster</h3>
-<p>Monster bilgisayar yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="LGPC.html">
-<div class="icon">💻</div>
-<h3>LG</h3>
-<p>LG bilgisayar yetkili servisleri</p>
-</a>
-
-</div>
-</section>
-
-<!-- KLİMALAR -->
-
-<section class="filter-section">
-
-<h2>🌬️ Klimalar</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="DaikinKlima.html">
-<div class="icon">🌬️</div>
-<h3>Daikin</h3>
-<p>Daikin klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MitsubishiElectricKlima.html">
-<div class="icon">🌬️</div>
-<h3>Mitsubishi Electric</h3>
-<p>Mitsubishi Electric klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MitsubishiHeavyKlima.html">
-<div class="icon">🌬️</div>
-<h3>Mitsubishi Heavy Industries</h3>
-<p>Mitsubishi Heavy Industries klima servisleri</p>
-</a>
-
-<a class="brand-card" href="BoschKlima.html">
-<div class="icon">🌬️</div>
-<h3>Bosch</h3>
-<p>Bosch klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SiemensKlima.html">
-<div class="icon">🌬️</div>
-<h3>Siemens</h3>
-<p>Siemens klima servisleri</p>
-</a>
-
-<a class="brand-card" href="ArcelikKlima.html">
-<div class="icon">🌬️</div>
-<h3>Arçelik</h3>
-<p>Arçelik klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BekoKlima.html">
-<div class="icon">🌬️</div>
-<h3>Beko</h3>
-<p>Beko klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="VestelKlima.html">
-<div class="icon">🌬️</div>
-<h3>Vestel</h3>
-<p>Vestel klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SamsungKlima.html">
-<div class="icon">🌬️</div>
-<h3>Samsung</h3>
-<p>Samsung klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="LGKlima.html">
-<div class="icon">🌬️</div>
-<h3>LG</h3>
-<p>LG klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BaymakKlima.html">
-<div class="icon">🌬️</div>
-<h3>Baymak</h3>
-<p>Baymak klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="DemirdokumKlima.html">
-<div class="icon">🌬️</div>
-<h3>Demirdöküm</h3>
-<p>Demirdöküm klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="VaillantKlima.html">
-<div class="icon">🌬️</div>
-<h3>Vaillant</h3>
-<p>Vaillant klima servisleri</p>
-</a>
-
-<a class="brand-card" href="ToshibaKlima.html">
-<div class="icon">🌬️</div>
-<h3>Toshiba</h3>
-<p>Toshiba klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="PanasonicKlima.html">
-<div class="icon">🌬️</div>
-<h3>Panasonic</h3>
-<p>Panasonic klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="FujitsuKlima.html">
-<div class="icon">🌬️</div>
-<h3>Fujitsu</h3>
-<p>Fujitsu klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="GreeKlima.html">
-<div class="icon">🌬️</div>
-<h3>Gree</h3>
-<p>Gree klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MideaKlima.html">
-<div class="icon">🌬️</div>
-<h3>Midea</h3>
-<p>Midea klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="HaierKlima.html">
-<div class="icon">🌬️</div>
-<h3>Haier</h3>
-<p>Haier klima yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AltusKlima.html">
-<div class="icon">🌬️</div>
-<h3>Altus</h3>
-<p>Altus klima yetkili servisleri</p>
-</a>
-
-</div>
-</section>
-
-<!-- KOMBİLER -->
-
-<section class="filter-section">
-
-<h2>🔥 Kombiler</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="BaymakKombi.html">
-<div class="icon">🔥</div>
-<h3>Baymak</h3>
-<p>Baymak kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="DemirdokumKombi.html">
-<div class="icon">🔥</div>
-<h3>Demirdöküm</h3>
-<p>Demirdöküm kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="VaillantKombi.html">
-<div class="icon">🔥</div>
-<h3>Vaillant</h3>
-<p>Vaillant kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BuderusKombi.html">
-<div class="icon">🔥</div>
-<h3>Buderus</h3>
-<p>Buderus kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BoschKombi.html">
-<div class="icon">🔥</div>
-<h3>Bosch</h3>
-<p>Bosch kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ViessmannKombi.html">
-<div class="icon">🔥</div>
-<h3>Viessmann</h3>
-<p>Viessmann kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ECAKombi.html">
-<div class="icon">🔥</div>
-<h3>E.C.A.</h3>
-<p>E.C.A. kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AristonKombi.html">
-<div class="icon">🔥</div>
-<h3>Ariston</h3>
-<p>Ariston kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="FerroliKombi.html">
-<div class="icon">🔥</div>
-<h3>Ferroli</h3>
-<p>Ferroli kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="DaikinKombi.html">
-<div class="icon">🔥</div>
-<h3>Daikin</h3>
-<p>Daikin kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AirfelKombi.html">
-<div class="icon">🔥</div>
-<h3>Airfel</h3>
-<p>Airfel kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="WarmhausKombi.html">
-<div class="icon">🔥</div>
-<h3>Warmhaus</h3>
-<p>Warmhaus kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="AlarkoKombi.html">
-<div class="icon">🔥</div>
-<h3>Alarko</h3>
-<p>Alarko kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ProthermKombi.html">
-<div class="icon">🔥</div>
-<h3>Protherm</h3>
-<p>Protherm kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ImmergasKombi.html">
-<div class="icon">🔥</div>
-<h3>Immergas</h3>
-<p>Immergas kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="TermodinamikKombi.html">
-<div class="icon">🔥</div>
-<h3>Termodinamik</h3>
-<p>Termodinamik kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="DaxomKombi.html">
-<div class="icon">🔥</div>
-<h3>Daxom</h3>
-<p>Daxom kombi yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="SanicaKombi.html">
-<div class="icon">🔥</div>
-<h3>Sanica</h3>
-<p>Sanica kombi yetkili servisleri</p>
-</a>
-
-</div>
-</section>
-
-<!-- ISITICILAR -->
-
-<section class="filter-section">
-
-<h2>🔥 Isıtıcılar</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="KumtelIsitici.html">
-<div class="icon">🔥</div>
-<h3>Kumtel</h3>
-<p>Kumtel ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="LuxellIsitici.html">
-<div class="icon">🔥</div>
-<h3>Luxell</h3>
-<p>Luxell ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="UFOIsitici.html">
-<div class="icon">🔥</div>
-<h3>UFO</h3>
-<p>UFO ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="IvigoIsitici.html">
-<div class="icon">🔥</div>
-<h3>İvigo</h3>
-<p>İvigo ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="VeitoIsitici.html">
-<div class="icon">🔥</div>
-<h3>Veito</h3>
-<p>Veito ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="RaksIsitici.html">
-<div class="icon">🔥</div>
-<h3>Raks</h3>
-<p>Raks ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="MinisanIsitici.html">
-<div class="icon">🔥</div>
-<h3>Minisan</h3>
-<p>Minisan ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="ArcelikIsitici.html">
-<div class="icon">🔥</div>
-<h3>Arçelik</h3>
-<p>Arçelik ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="BekoIsitici.html">
-<div class="icon">🔥</div>
-<h3>Beko</h3>
-<p>Beko ısıtıcı yetkili servisleri</p>
-</a>
-
-<a class="brand-card" href="VestelIsitici.html">
-<div class="icon">🔥</div>
-<h3>Vestel</h3>
-<p>Vestel ısıtıcı yetkili servisleri</p>
-</a>
-
-</div>
-</section>
-
-<!-- YASAL SAYFALAR -->
-
-<section class="filter-section">
-
-<h2>⚖️ Yasal Sayfalar</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="GizlilikPolitikasi.html">
-<div class="icon">🔒</div>
-<h3>Gizlilik Politikası</h3>
-<p>SUCİ gizlilik politikası</p>
-</a>
-
-<a class="brand-card" href="KVKK.html">
-<div class="icon">🔐</div>
-<h3>KVKK Aydınlatma Metni</h3>
-<p>Kişisel verilerin korunması</p>
-</a>
-
-<a class="brand-card" href="KullanimKosullari.html">
-<div class="icon">📜</div>
-<h3>Kullanım Koşulları</h3>
-<p>SUCİ kullanım koşulları</p>
-</a>
-
-<a class="brand-card" href="CerezPolitikasi.html">
-<div class="icon">🍪</div>
-<h3>Çerez Politikası</h3>
-<p>Çerez kullanımı hakkında bilgi</p>
-</a>
-
-<a class="brand-card" href="Iletisim.html">
-<div class="icon">📩</div>
-<h3>İletişim / Yasal İletişim</h3>
-<p>SUCİ iletişim ve yasal bilgiler</p>
-</a>
-
-</div>
-</section>
-
-<!-- REKLAM / İŞ BİRLİĞİ -->
-
-<section class="filter-section">
-
-<h2>🤝 Reklam / İş Birliği</h2>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="ReklamIsBirligi.html">
-<div class="icon">📢</div>
-<h3>Reklam ve İş Birliği</h3>
-<p>SUCİ ile reklam, sponsorluk ve iş birliği fırsatlarını keşfedin.</p>
-</a>
-
-</div>
-</section>
-
-</div>
-
-<footer>
-
-Türkiye'nin Teknik Servis Rehberi © 2026
-
+</main>
+
+<footer class="footer">
+    <div class="footer-title">🦦 SUCİ</div>
+    <p>Türkiye'nin Teknik Servis Rehberi</p>
+
+    <div class="footer-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="Sorgulama.html">Garanti ve Cihaz Sorgulama</a>
+        <a href="GizlilikPolitikasi.html">Gizlilik Politikası</a>
+        <a href="KVKK.html">KVKK</a>
+        <a href="KullanimKosullari.html">Kullanım Koşulları</a>
+        <a href="CerezPolitikasi.html">Çerez Politikası</a>
+        <a href="Iletisim.html">İletişim</a>
+        <a href="ReklamIsBirligi.html">Reklam ve İş Birliği</a>
+    </div>
+
+    <p>© 2026 SUCİ - Tüm hakları saklıdır.</p>
 </footer>
 
 <script>
+const categories = [
+{
+    name: "Telefonlar",
+    icon: "📱",
+    brands: [
+        ["Apple", "Apple.html"],
+        ["Samsung", "Samsung.html"],
+        ["Xiaomi", "Xiaomi.html"],
+        ["Huawei", "Huawei.html"],
+        ["Oppo", "Oppo.html"],
+        ["Vivo", "Vivo.html"],
+        ["Tekno", "Tekno.html"],
+        ["Reedar", "Reedar.html"],
+        ["Infinix", "Infinix.html"],
+        ["Honor", "Honor.html"],
+        ["Nothing", "Nothing.html"],
+        ["Motorola", "Motorola.html"],
+        ["OnePlus", "OnePlus.html"],
+        ["HMD", "HMD.html"],
+        ["General Mobile", "GeneralMobile.html"],
+        ["Casper", "Casper.html"],
+        ["Omix", "Omix.html"],
+        ["Hiking", "Hiking.html"],
+        ["Trident", "Trident.html"],
+        ["Oukitel", "Oukitel.html"]
+    ]
+},
+{
+    name: "Tabletler",
+    icon: "📲",
+    brands: [
+        ["Samsung", "SamsungTablet.html"],
+        ["Apple", "AppleTablet.html"],
+        ["Xiaomi", "XiaomiTablet.html"],
+        ["Huawei", "HuaweiTablet.html"],
+        ["Lenovo", "LenovoTablet.html"],
+        ["Oppo", "OppoTablet.html"],
+        ["TCL", "TCLTablet.html"],
+        ["Honor", "HonorTablet.html"]
+    ]
+},
+{
+    name: "Bilgisayarlar",
+    icon: "💻",
+    brands: [
+        ["Apple", "ApplePC.html"],
+        ["Asus", "AsusPC.html"],
+        ["Lenovo", "LenovoPC.html"],
+        ["HP", "HPPC.html"],
+        ["Dell", "DellPC.html"],
+        ["Acer", "AcerPC.html"],
+        ["MSI", "MSIPC.html"],
+        ["Huawei", "HuaweiPC.html"],
+        ["Samsung", "SamsungPC.html"],
+        ["Casper", "CasperPC.html"],
+        ["Monster", "MonsterPC.html"],
+        ["LG", "LGPC.html"]
+    ]
+},
+{
+    name: "Kulaklıklar",
+    icon: "🎧",
+    brands: [
+        ["Apple", "AppleKulaklik.html"],
+        ["Samsung", "SamsungKulaklik.html"],
+        ["Xiaomi", "XiaomiKulaklik.html"],
+        ["JBL", "JBLKulaklik.html"],
+        ["Huawei", "HuaweiKulaklik.html"],
+        ["Sony", "SonyKulaklik.html"],
+        ["Bose", "BoseKulaklik.html"],
+        ["Anker", "AnkerKulaklik.html"],
+        ["Oppo", "OppoKulaklik.html"],
+        ["Jabra", "JabraKulaklik.html"],
+        ["Beats", "BeatsKulaklik.html"],
+        ["Marshall", "MarshallKulaklik.html"]
+    ]
+},
+{
+    name: "Akıllı Saatler",
+    icon: "⌚",
+    brands: [
+        ["Apple", "AppleSaat.html"],
+        ["Samsung", "SamsungSaat.html"],
+        ["Huawei", "HuaweiSaat.html"],
+        ["Xiaomi", "XiaomiSaat.html"],
+        ["Amazfit", "AmazfitSaat.html"],
+        ["Garmin", "GarminSaat.html"],
+        ["Honor", "HonorSaat.html"],
+        ["Oppo", "OppoSaat.html"],
+        ["Realme", "RealmeSaat.html"],
+        ["TCL", "TCLSaat.html"],
+        ["Fitbit", "FitbitSaat.html"],
+        ["Mibro", "MibroSaat.html"],
+        ["İmiki", "İmikiSaat.html"]
+    ]
+},
+{
+    name: "Akıllı Bileklikler",
+    icon: "📿",
+    brands: [
+        ["Xiaomi", "XiaomiBileklik.html"],
+        ["Samsung", "SamsungBileklik.html"],
+        ["Huawei", "HuaweiBileklik.html"],
+        ["Polar", "PolarBileklik.html"],
+        ["Garmin", "GarminBileklik.html"],
+        ["Oppo", "OppoBileklik.html"],
+        ["Amazfit", "AmazfitBileklik.html"],
+        ["Honor", "HonorBileklik.html"]
+    ]
+},
+{
+    name: "Akıllı Süpürgeler",
+    icon: "🧹",
+    brands: [
+        ["Roborock", "Roboroc.html"],
+        ["Xiaomi", "XiaomiSupurge.html"],
+        ["Dreame", "Dreame.html"],
+        ["Ecovacs", "Ecovacs.html"],
+        ["Philips", "Philips.html"],
+        ["iRobot", "iRobot.html"],
+        ["Dyson", "Dyson.html"],
+        ["Kiwi", "Kiwi.html"]
+    ]
+},
+{
+    name: "Televizyonlar",
+    icon: "📺",
+    brands: [
+        ["Samsung", "SamsungTV.html"],
+        ["LG", "LGTV.html"],
+        ["Sony", "SonyTV.html"],
+        ["Philips", "PhilipsTV.html"],
+        ["TCL", "TCLTV.html"],
+        ["Vestel", "VestelTV.html"],
+        ["Arçelik", "ArcelikTV.html"],
+        ["Beko", "BekoTV.html"],
+        ["Grundig", "GrundigTV.html"],
+        ["Regal", "RegalTV.html"],
+        ["Sunny", "SunnyTV.html"],
+        ["Axen", "AxenTV.html"],
+        ["Onvo", "OnvoTV.html"],
+        ["Dijitsu", "DijitsuTV.html"],
+        ["Toshiba", "ToshibaTV.html"],
+        ["Panasonic", "PanasonicTV.html"],
+        ["Sharp", "SharpTV.html"],
+        ["Next", "NextTV.html"],
+        ["Awox", "AwoxTV.html"],
+        ["Altus", "AltusTV.html"]
+    ]
+},
+{
+    name: "Beyaz Eşyalar",
+    icon: "🧺",
+    brands: [
+        ["Arçelik", "ArcelikBeyazEsya.html"],
+        ["Beko", "BekoBeyazEsya.html"],
+        ["Bosch", "BoschBeyazEsya.html"],
+        ["Siemens", "SiemensBeyazEsya.html"],
+        ["Profilo", "ProfiloBeyazEsya.html"],
+        ["Vestel", "VestelBeyazEsya.html"],
+        ["Regal", "RegalBeyazEsya.html"],
+        ["Altus", "AltusBeyazEsya.html"],
+        ["Grundig", "GrundigBeyazEsya.html"],
+        ["Samsung", "SamsungBeyazEsya.html"],
+        ["LG", "LGBeyazEsya.html"],
+        ["Electrolux", "ElectroluxBeyazEsya.html"],
+        ["Miele", "MieleBeyazEsya.html"],
+        ["Hoover", "HooverBeyazEsya.html"],
+        ["Candy", "CandyBeyazEsya.html"],
+        ["Haier", "HaierBeyazEsya.html"],
+        ["Gaggenau", "GaggenauBeyazEsya.html"],
+        ["Franke", "FrankeBeyazEsya.html"],
+        ["Teka", "TekaBeyazEsya.html"],
+        ["Midea", "MideaBeyazEsya.html"]
+    ]
+},
+{
+    name: "Klima Sistemleri",
+    icon: "❄️",
+    brands: [
+        ["Daikin", "DaikinKlima.html"],
+        ["Mitsubishi Electric", "MitsubishiElectricKlima.html"],
+        ["Mitsubishi Heavy", "MitsubishiHeavyKlima.html"],
+        ["Bosch", "BoschKlima.html"],
+        ["Siemens", "SiemensKlima.html"],
+        ["Arçelik", "ArcelikKlima.html"],
+        ["Beko", "BekoKlima.html"],
+        ["Vestel", "VestelKlima.html"],
+        ["Samsung", "SamsungKlima.html"],
+        ["LG", "LGKlima.html"],
+        ["Baymak", "BaymakKlima.html"],
+        ["Demirdöküm", "DemirdokumKlima.html"],
+        ["Vaillant", "VaillantKlima.html"],
+        ["Toshiba", "ToshibaKlima.html"],
+        ["Panasonic", "PanasonicKlima.html"],
+        ["Fujitsu", "FujitsuKlima.html"],
+        ["Gree", "GreeKlima.html"],
+        ["Midea", "MideaKlima.html"],
+        ["Haier", "HaierKlima.html"],
+        ["Altus", "AltusKlima.html"]
+    ]
+},
+{
+    name: "Kombi ve Isıtma",
+    icon: "🔥",
+    brands: [
+        ["Baymak Kombi", "BaymakKombi.html"],
+        ["Demirdöküm Kombi", "DemirdokumKombi.html"],
+        ["Vaillant Kombi", "VaillantKombi.html"],
+        ["Buderus Kombi", "BuderusKombi.html"],
+        ["Bosch Kombi", "BoschKombi.html"],
+        ["Viessmann Kombi", "ViessmannKombi.html"],
+        ["E.C.A. Kombi", "ECAKombi.html"],
+        ["Ariston Kombi", "AristonKombi.html"],
+        ["Ferroli Kombi", "FerroliKombi.html"],
+        ["Daikin Kombi", "DaikinKombi.html"],
+        ["Airfel Kombi", "AirfelKombi.html"],
+        ["Warmhaus Kombi", "WarmhausKombi.html"],
+        ["Alarko Kombi", "AlarkoKombi.html"],
+        ["Protherm Kombi", "ProthermKombi.html"],
+        ["Immergas Kombi", "ImmergasKombi.html"],
+        ["Termodinamik Kombi", "TermodinamikKombi.html"],
+        ["Daxom Kombi", "DaxomKombi.html"],
+        ["Sanica Kombi", "SanicaKombi.html"],
+        ["Kumtel Isıtıcı", "KumtelIsitici.html"],
+        ["Luxell Isıtıcı", "LuxellIsitici.html"],
+        ["UFO Isıtıcı", "UFOIsitici.html"],
+        ["İvigo Isıtıcı", "IvigoIsitici.html"],
+        ["Veito Isıtıcı", "VeitoIsitici.html"],
+        ["Raks Isıtıcı", "RaksIsitici.html"],
+        ["Minisan Isıtıcı", "MinisanIsitici.html"],
+        ["Arçelik Isıtıcı", "ArcelikIsitici.html"],
+        ["Beko Isıtıcı", "BekoIsitici.html"],
+        ["Vestel Isıtıcı", "VestelIsitici.html"]
+    ]
+},
+{
+    name: "Küçük Ev Aletleri",
+    icon: "🏠",
+    brands: [
+        ["Philips", "PhilipsKucukEv.html"],
+        ["Arzum", "ArzumKucukEv.html"],
+        ["Fakir", "FakirKucukEv.html"],
+        ["Karaca", "KaracaKucukEv.html"],
+        ["Tefal", "TefalKucukEv.html"],
+        ["Bosch", "BoschKucukEv.html"],
+        ["Siemens", "SiemensKucukEv.html"],
+        ["Braun", "BraunKucukEv.html"],
+        ["Arçelik", "ArcelikKucukEv.html"],
+        ["Beko", "BekoKucukEv.html"],
+        ["Vestel", "VestelKucukEv.html"],
+        ["Grundig", "GrundigKucukEv.html"],
+        ["Homend", "HomendKucukEv.html"],
+        ["Kiwi", "KiwiKucukEv.html"],
+        ["Sinbo", "SinboKucukEv.html"],
+        ["Korkmaz", "KorkmazKucukEv.html"],
+        ["Schafer", "SchaferKucukEv.html"],
+        ["De'Longhi", "DelonghiKucukEv.html"],
+        ["Kenwood", "KenwoodKucukEv.html"],
+        ["Russell Hobbs", "RussellHobbsKucukEv.html"]
+    ]
+}
+];
 
-function filterMainPage() {
-
-    const search =
-        document.getElementById("mainSearch")
-        .value
-        .toLowerCase()
+function normalizeText(value) {
+    return value
+        .toLocaleLowerCase("tr-TR")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ı/g, "i")
         .trim();
-
-    const cards =
-        document.querySelectorAll(".brand-card");
-
-    let visibleCount = 0;
-
-    cards.forEach(function(card) {
-
-        const text =
-            card.innerText.toLowerCase();
-
-        if (text.includes(search)) {
-
-            card.style.display = "block";
-
-            visibleCount++;
-
-        } else {
-
-            card.style.display = "none";
-
-        }
-
-    });
-
-    document.getElementById("resultCount").innerText =
-        search
-        ? visibleCount + " sonuç bulundu."
-        : "";
-
-    document.getElementById("noResult").style.display =
-        search && visibleCount === 0
-        ? "block"
-        : "none";
-
 }
 
+function loadCategories() {
+    const grid = document.getElementById("categoryGrid");
+
+    grid.innerHTML = categories.map((category, index) => `
+        <button class="category-card" onclick="showBrands(${index})">
+            <span class="category-icon">${category.icon}</span>
+            <span class="category-name">${category.name}</span>
+            <span class="category-count">${category.brands.length} marka</span>
+        </button>
+    `).join("");
+}
+
+function showBrands(index) {
+    const category = categories[index];
+
+    document.getElementById("categorySection").style.display = "none";
+    document.getElementById("searchSection").style.display = "none";
+    document.getElementById("brandSection").style.display = "block";
+
+    document.getElementById("selectedCategoryTitle").textContent =
+        category.icon + " " + category.name;
+
+    document.getElementById("brandGrid").innerHTML =
+        category.brands.map(brand => `
+            <a class="brand-card" href="${brand[1]}">${brand[0]}</a>
+        `).join("");
+
+    document.getElementById("mainSearch").value = "";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showCategories() {
+    document.getElementById("brandSection").style.display = "none";
+    document.getElementById("searchSection").style.display = "none";
+    document.getElementById("categorySection").style.display = "block";
+
+    document.getElementById("mainSearch").value = "";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function filterMainPage() {
+    const input = document.getElementById("mainSearch");
+    const query = normalizeText(input.value);
+
+    const categorySection = document.getElementById("categorySection");
+    const brandSection = document.getElementById("brandSection");
+    const searchSection = document.getElementById("searchSection");
+    const searchGrid = document.getElementById("searchGrid");
+    const noResult = document.getElementById("noResult");
+
+    brandSection.style.display = "none";
+
+    if (query.length === 0) {
+        searchSection.style.display = "none";
+        categorySection.style.display = "block";
+        noResult.style.display = "none";
+        return;
+    }
+
+    categorySection.style.display = "none";
+    searchSection.style.display = "block";
+
+    let results = [];
+
+    categories.forEach(category => {
+        if (normalizeText(category.name).includes(query)) {
+            results.push({
+                title: category.name,
+                subtitle: "Kategori",
+                action: `showBrands(${categories.indexOf(category)})`,
+                category: true
+            });
+        }
+
+        category.brands.forEach(brand => {
+            if (normalizeText(brand[0]).includes(query)) {
+                results.push({
+                    title: brand[0],
+                    subtitle: category.name,
+                    href: brand[1],
+                    category: false
+                });
+            }
+        });
+    });
+
+    if (results.length === 0) {
+        searchGrid.innerHTML = "";
+        noResult.style.display = "block";
+        return;
+    }
+
+    noResult.style.display = "none";
+
+    searchGrid.innerHTML = results.map(result => {
+        if (result.category) {
+            return `
+                <button class="search-result-card"
+                    onclick="${result.action}"
+                    style="border:1px solid #e1e9f1;text-align:left;cursor:pointer;">
+                    <strong>${result.title}</strong>
+                    <small>${result.subtitle} - Kategoriyi görüntüle</small>
+                </button>
+            `;
+        }
+
+        return `
+            <a class="search-result-card" href="${result.href}">
+                <strong>${result.title}</strong>
+                <small>${result.subtitle} - Servis rehberi</small>
+            </a>
+        `;
+    }).join("");
+}
+
+loadCategories();
 </script>
 
 </body>
-
 </html>
