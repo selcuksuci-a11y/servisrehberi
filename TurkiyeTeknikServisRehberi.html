@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Türkiye’nin Teknik Servis Rehberi | SUCİ</title>
 <meta name="description" content="SUCİ Türkiye Teknik Servis Rehberi. Telefon, tablet, bilgisayar, televizyon, beyaz eşya ve diğer cihazlar için marka bazlı teknik servis rehberi.">
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -23,8 +26,14 @@ header {
     padding: 25px 15px;
 }
 
-header h1 { margin: 0; font-size: 27px; }
-header p { margin: 8px 0 0; }
+header h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+header p {
+    margin: 8px 0 0;
+}
 
 .container {
     max-width: 1100px;
@@ -32,16 +41,13 @@ header p { margin: 8px 0 0; }
     padding: 20px;
 }
 
-.welcome, .category-card, .brand-card {
+.welcome {
     background: white;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.07);
-}
-
-.welcome {
     padding: 22px;
     margin-bottom: 20px;
     text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
 }
 
 .grid {
@@ -50,16 +56,21 @@ header p { margin: 8px 0 0; }
     gap: 15px;
 }
 
-.category-card, .brand-card {
+.category-card,
+.brand-card {
     display: block;
     padding: 20px;
     text-decoration: none;
     color: #222;
+    background: white;
     border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
     transition: .2s;
 }
 
-.category-card:hover, .brand-card:hover {
+.category-card:hover,
+.brand-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(0,0,0,.12);
 }
@@ -69,18 +80,22 @@ header p { margin: 8px 0 0; }
     margin-bottom: 10px;
 }
 
-.category-card h3, .brand-card h3 {
+.category-card h3,
+.brand-card h3 {
     margin: 0 0 8px;
     font-size: 18px;
 }
 
-.category-card p, .brand-card p {
+.category-card p,
+.brand-card p {
     margin: 0;
     color: #666;
     font-size: 14px;
 }
 
-#brandSection { display: none; }
+#brandSection {
+    display: none;
+}
 
 .section-title {
     background: #111827;
@@ -90,16 +105,36 @@ header p { margin: 8px 0 0; }
     margin: 20px 0;
 }
 
-.back-button {
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.nav-button {
     display: inline-block;
-    border: 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
     background: #111827;
     color: white;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-size: 15px;
+    text-decoration: none;
+    font-size: 14px;
     cursor: pointer;
-    margin-bottom: 15px;
+    text-align: center;
+}
+
+.nav-button:hover {
+    opacity: .85;
+}
+
+.query-button {
+    background: #087f8c;
+}
+
+.home-button {
+    background: #374151;
 }
 
 footer {
@@ -111,7 +146,10 @@ footer {
     font-size: 14px;
 }
 
-footer a { color: white; }
+footer a {
+    color: white;
+}
+
 </style>
 </head>
 
@@ -133,23 +171,60 @@ footer a { color: white; }
     </div>
 
     <section id="categorySection">
+
         <h2 class="section-title">Cihaz Kategorileri</h2>
+
         <div class="grid" id="categoryGrid"></div>
+
+        <div class="navigation">
+            <a href="Sorgulama.html" class="nav-button query-button">
+                Garanti Sorgulama
+            </a>
+
+            <a href="Sorgulama.html" class="nav-button query-button">
+                Cihaz Durum Sorgulama
+            </a>
+
+            <a href="index.html" class="nav-button home-button">
+                🏠 SUCİ Ana Sayfaya Dön
+            </a>
+        </div>
+
     </section>
 
     <section id="brandSection">
-        <button class="back-button" onclick="showCategories()">
-            ← Kategorilere Dön
-        </button>
 
         <h2 class="section-title" id="selectedTitle"></h2>
+
         <div class="grid" id="brandGrid"></div>
+
+        <div class="navigation">
+
+            <button class="nav-button" onclick="showCategories()">
+                ← Kategorilere Dön
+            </button>
+
+            <a href="index.html" class="nav-button home-button">
+                🏠 SUCİ Ana Sayfaya Dön
+            </a>
+
+            <a href="Sorgulama.html" class="nav-button query-button">
+                Garanti Sorgulama
+            </a>
+
+            <a href="Sorgulama.html" class="nav-button query-button">
+                Cihaz Durum Sorgulama
+            </a>
+
+        </div>
+
     </section>
 
 </div>
 
 <footer>
     Türkiye’nin Teknik Servis Rehberi © 2026
+
     <p>
         <a href="index.html">Ana Sayfa</a> |
         <a href="Sorgulama.html">Garanti ve Cihaz Sorgulama</a>
@@ -439,10 +514,13 @@ const categoryGrid = document.getElementById("categoryGrid");
 const brandGrid = document.getElementById("brandGrid");
 
 function loadCategories() {
+
     categoryGrid.innerHTML = "";
 
     categories.forEach((category, index) => {
+
         const card = document.createElement("a");
+
         card.href = "#";
         card.className = "category-card";
 
@@ -458,21 +536,27 @@ function loadCategories() {
         });
 
         categoryGrid.appendChild(card);
+
     });
+
 }
 
 function showBrands(index) {
+
     const category = categories[index];
 
     document.getElementById("categorySection").style.display = "none";
     document.getElementById("brandSection").style.display = "block";
+
     document.getElementById("selectedTitle").innerText =
         category.icon + " " + category.name;
 
     brandGrid.innerHTML = "";
 
     category.brands.forEach(brand => {
+
         const card = document.createElement("a");
+
         card.className = "brand-card";
         card.href = brand[1];
 
@@ -483,16 +567,26 @@ function showBrands(index) {
         `;
 
         brandGrid.appendChild(card);
+
     });
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 }
 
 function showCategories() {
+
     document.getElementById("brandSection").style.display = "none";
     document.getElementById("categorySection").style.display = "block";
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 }
 
 loadCategories();
