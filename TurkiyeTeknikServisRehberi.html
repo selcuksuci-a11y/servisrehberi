@@ -22,7 +22,6 @@ body {
     color: #222;
 }
 
-/* ÜST ALAN - MEVCUT TASARIM KORUNDU */
 header {
     background: #111827;
     color: white;
@@ -45,12 +44,11 @@ header p {
     padding: 20px;
 }
 
-/* TEK KARŞILAMA ALANI */
 .welcome {
     background: white;
     border-radius: 12px;
     padding: 22px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0,0,0,.07);
     border-top: 4px solid #0d9488;
@@ -61,7 +59,104 @@ header p {
     margin-top: 0;
 }
 
+/* HIZLI SORGULAMA VE MARKA ARAMA */
+
+.quick-panel {
+    background: linear-gradient(135deg, #e0f2f1, #eff6ff);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 22px;
+    border: 1px solid #cbdfe7;
+    box-shadow: 0 3px 9px rgba(0,0,0,.05);
+}
+
+.quick-title {
+    text-align: center;
+    color: #123047;
+    margin: 0 0 15px;
+    font-size: 19px;
+}
+
+.quick-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.quick-button {
+    display: block;
+    padding: 14px 12px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 9px;
+    background: #087f8c;
+    transition: .2s;
+}
+
+.quick-button:hover {
+    opacity: .88;
+    transform: translateY(-2px);
+}
+
+.quick-button.btk {
+    background: #2563eb;
+}
+
+.quick-button.home-query {
+    background: #475569;
+}
+
+.brand-search {
+    margin-top: 18px;
+}
+
+.brand-search label {
+    display: block;
+    color: #123047;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.brand-search input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #b8d5d8;
+    border-radius: 9px;
+    font-size: 16px;
+    outline: none;
+    background: white;
+}
+
+.brand-search input:focus {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13,148,136,.12);
+}
+
+#searchResults {
+    display: none;
+    margin-top: 15px;
+}
+
+.search-heading {
+    color: #123047;
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.no-result {
+    display: none;
+    padding: 15px;
+    margin-top: 12px;
+    background: #fff7ed;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    color: #92400e;
+}
+
 /* KATEGORİ VE MARKA KARTLARI */
+
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -194,6 +289,7 @@ header p {
 }
 
 /* ALT SEO REHBER ALANI */
+
 .seo-content {
     margin-top: 45px;
     padding: 25px;
@@ -277,7 +373,6 @@ header p {
     text-decoration: underline;
 }
 
-/* ALT ALAN */
 footer {
     text-align: center;
     padding: 25px 15px;
@@ -302,6 +397,10 @@ footer a {
 
     .seo-content {
         padding: 18px;
+    }
+
+    .quick-panel {
+        padding: 15px;
     }
 
     .grid {
@@ -333,6 +432,52 @@ footer a {
             ve ilgili teknik servis rehberine ulaşın.
         </p>
     </div>
+
+    <!-- GARANTİ, BTK VE MARKA ARAMA -->
+
+    <section class="quick-panel">
+
+        <h2 class="quick-title">Sorgulama ve Marka Arama</h2>
+
+        <div class="quick-buttons">
+
+            <a href="Sorgulama.html" class="quick-button">
+                🔎 Garanti Sorgulama
+            </a>
+
+            <a href="https://www.turkiye.gov.tr/imei-sorgulama"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="quick-button btk">
+                📱 BTK / IMEI Sorgulama
+            </a>
+
+            <a href="Sorgulama.html" class="quick-button home-query">
+                📦 Cihaz Durum Sorgulama
+            </a>
+
+        </div>
+
+        <div class="brand-search">
+            <label for="mainSearch">Marka Ara</label>
+            <input
+                type="search"
+                id="mainSearch"
+                placeholder="Örnek: Samsung, Apple, Xiaomi, Bosch..."
+                oninput="filterMainPage()"
+                autocomplete="off">
+        </div>
+
+        <div id="searchResults">
+            <h3 class="search-heading">Arama Sonuçları</h3>
+            <div class="grid" id="searchGrid"></div>
+        </div>
+
+        <div id="noResult" class="no-result">
+            Aradığınız marka bulunamadı. Marka adını kontrol ederek tekrar deneyin.
+        </div>
+
+    </section>
 
     <section id="categorySection">
 
@@ -384,7 +529,7 @@ footer a {
 
     </section>
 
-    <!-- SEO İÇERİĞİ: KATEGORİ VE MARKA ALANLARININ ALTINDA -->
+    <!-- SEO İÇERİĞİ -->
 
     <section class="seo-content">
 
@@ -528,7 +673,9 @@ footer a {
                 ziyaret edebilirsiniz.
             </p>
             <p>
-                <a href="Sorgulama.html">Garanti ve Cihaz Durum Sorgulama Merkezine Git →</a>
+                <a href="Sorgulama.html">
+                    Garanti ve Cihaz Durum Sorgulama Merkezine Git →
+                </a>
             </p>
         </div>
 
@@ -842,6 +989,20 @@ brands:[
 
 const categoryGrid = document.getElementById("categoryGrid");
 const brandGrid = document.getElementById("brandGrid");
+const searchGrid = document.getElementById("searchGrid");
+
+/* TÜRKÇE KARAKTER UYUMLU ARAMA */
+
+function normalizeText(text) {
+    return text
+        .toLocaleLowerCase("tr-TR")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ı/g, "i")
+        .trim();
+}
+
+/* KATEGORİLERİ YÜKLE */
 
 function loadCategories() {
 
@@ -870,6 +1031,8 @@ function loadCategories() {
     });
 
 }
+
+/* MARKALARI GÖSTER */
 
 function showBrands(index) {
 
@@ -907,6 +1070,8 @@ function showBrands(index) {
 
 }
 
+/* KATEGORİLERE GERİ DÖN */
+
 function showCategories() {
 
     document.getElementById("brandSection").style.display = "none";
@@ -915,6 +1080,86 @@ function showCategories() {
     window.scrollTo({
         top: 0,
         behavior: "smooth"
+    });
+
+}
+
+/* TÜM KATEGORİLERDE MARKA ARA */
+
+function filterMainPage() {
+
+    const searchInput = document.getElementById("mainSearch");
+    const searchValue = normalizeText(searchInput.value);
+
+    const resultsSection = document.getElementById("searchResults");
+    const noResult = document.getElementById("noResult");
+
+    searchGrid.innerHTML = "";
+
+    if (searchValue.length === 0) {
+        resultsSection.style.display = "none";
+        noResult.style.display = "none";
+        return;
+    }
+
+    const results = [];
+
+    categories.forEach(category => {
+
+        category.brands.forEach(brand => {
+
+            const brandName = normalizeText(brand[0]);
+            const categoryName = normalizeText(category.name);
+
+            if (
+                brandName.includes(searchValue) ||
+                categoryName.includes(searchValue)
+            ) {
+                results.push({
+                    name: brand[0],
+                    link: brand[1],
+                    category: category.name,
+                    icon: category.icon
+                });
+            }
+
+        });
+
+    });
+
+    if (results.length === 0) {
+        resultsSection.style.display = "none";
+        noResult.style.display = "block";
+        return;
+    }
+
+    noResult.style.display = "none";
+    resultsSection.style.display = "block";
+
+    results.forEach(result => {
+
+        const card = document.createElement("a");
+
+        card.className = "brand-card";
+        card.href = result.link;
+
+        const icon = document.createElement("div");
+        icon.className = "icon";
+        icon.textContent = result.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = result.name;
+
+        const description = document.createElement("p");
+        description.textContent =
+            result.category + " · Teknik servis rehberi";
+
+        card.appendChild(icon);
+        card.appendChild(title);
+        card.appendChild(description);
+
+        searchGrid.appendChild(card);
+
     });
 
 }
