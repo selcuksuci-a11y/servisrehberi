@@ -6,9 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Türkiye Teknik Servis Rehberi | Marka ve Servis Bilgileri - SUCİ</title>
-
-<meta name="description" content="Telefon, tablet, bilgisayar, kulaklık, televizyon ve ev aletleri için marka bazlı teknik servis rehberini SUCİ'de keşfedin. Garanti ve cihaz durum sorgulama bağlantılarına ulaşın.">
-
+<meta name="description" content="Türkiye teknik servis rehberi SUCİ ile telefon, tablet, bilgisayar, kulaklık, televizyon, beyaz eşya ve diğer cihazların marka bazlı servis bilgilerine ulaşın.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://selcuksuci-a11y.github.io/servisrehberi/TurkiyeTeknikServisRehberi.html">
 
@@ -20,11 +18,11 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f5f6f8;
+    background: #f1f5f9;
     color: #222;
-    line-height: 1.6;
 }
 
+/* ÜST ALAN - MEVCUT TASARIM KORUNDU */
 header {
     background: #111827;
     color: white;
@@ -47,6 +45,7 @@ header p {
     padding: 20px;
 }
 
+/* TEK KARŞILAMA ALANI */
 .welcome {
     background: white;
     border-radius: 12px;
@@ -54,8 +53,15 @@ header p {
     margin-bottom: 20px;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    border-top: 4px solid #0d9488;
 }
 
+.welcome h2 {
+    color: #111827;
+    margin-top: 0;
+}
+
+/* KATEGORİ VE MARKA KARTLARI */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -69,21 +75,65 @@ header p {
     text-decoration: none;
     color: #222;
     background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 9px rgba(0,0,0,.06);
     transition: .2s;
 }
 
 .category-card:hover,
 .brand-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0,0,0,.13);
+    border-color: #0d9488;
+}
+
+.category-card:nth-child(4n+1) {
+    border-top: 4px solid #0d9488;
+}
+
+.category-card:nth-child(4n+2) {
+    border-top: 4px solid #3b82f6;
+}
+
+.category-card:nth-child(4n+3) {
+    border-top: 4px solid #f59e0b;
+}
+
+.category-card:nth-child(4n+4) {
+    border-top: 4px solid #8b5cf6;
+}
+
+.brand-card {
+    border-left: 4px solid #0d9488;
 }
 
 .icon {
-    font-size: 32px;
-    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    font-size: 30px;
+    margin-bottom: 12px;
+    background: #e0f2f1;
+    border-radius: 14px;
+}
+
+.category-card:nth-child(4n+2) .icon {
+    background: #dbeafe;
+}
+
+.category-card:nth-child(4n+3) .icon {
+    background: #fef3c7;
+}
+
+.category-card:nth-child(4n+4) .icon {
+    background: #ede9fe;
+}
+
+.brand-card .icon {
+    background: #e0f2f1;
 }
 
 .category-card h3,
@@ -95,7 +145,7 @@ header p {
 .category-card p,
 .brand-card p {
     margin: 0;
-    color: #666;
+    color: #64748b;
     font-size: 14px;
 }
 
@@ -104,7 +154,7 @@ header p {
 }
 
 .section-title {
-    background: #111827;
+    background: linear-gradient(110deg, #111827, #164e63);
     color: white;
     padding: 16px;
     border-radius: 10px;
@@ -143,31 +193,78 @@ header p {
     background: #374151;
 }
 
-/* SEO açıklama alanı */
+/* ALT SEO REHBER ALANI */
 .seo-content {
+    margin-top: 45px;
+    padding: 25px;
     background: white;
-    border-radius: 12px;
-    padding: 24px;
-    margin-top: 35px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    border-top: 5px solid #0d9488;
 }
 
-.seo-content h2 {
-    color: #111827;
-    font-size: 23px;
+.seo-content > h2 {
+    color: #123047;
+    font-size: 24px;
     margin-top: 0;
 }
 
-.seo-content h3 {
-    color: #111827;
-    font-size: 18px;
-    margin: 22px 0 6px;
+.seo-intro {
+    background: #eaf7f6;
+    border-radius: 10px;
+    padding: 17px;
+    margin-bottom: 22px;
 }
 
 .seo-content p {
-    color: #4b5563;
+    color: #475569;
     font-size: 15px;
-    margin: 6px 0 12px;
+    line-height: 1.75;
+}
+
+.seo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.seo-card {
+    padding: 17px;
+    border-radius: 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0d9488;
+}
+
+.seo-card:nth-child(4n+2) {
+    border-left-color: #3b82f6;
+}
+
+.seo-card:nth-child(4n+3) {
+    border-left-color: #f59e0b;
+}
+
+.seo-card:nth-child(4n+4) {
+    border-left-color: #8b5cf6;
+}
+
+.seo-card h3 {
+    color: #123047;
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.seo-card p {
+    margin: 0;
+}
+
+.seo-highlight {
+    margin-top: 22px;
+    padding: 20px;
+    background: #eff6ff;
+    border-radius: 11px;
+    border-left: 5px solid #3b82f6;
 }
 
 .seo-content a {
@@ -180,6 +277,7 @@ header p {
     text-decoration: underline;
 }
 
+/* ALT ALAN */
 footer {
     text-align: center;
     padding: 25px 15px;
@@ -205,6 +303,16 @@ footer a {
     .seo-content {
         padding: 18px;
     }
+
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 10px;
+    }
+
+    .category-card,
+    .brand-card {
+        padding: 15px;
+    }
 }
 </style>
 </head>
@@ -221,9 +329,8 @@ footer a {
     <div class="welcome">
         <h2>SUCİ’ye Hoş Geldiniz</h2>
         <p>
-            Telefon, tablet, bilgisayar, televizyon ve diğer cihazlarınızın
-            kategorisini seçin, markanızı bulun ve ilgili teknik servis
-            rehberine ulaşın.
+            Cihaz kategorinizi seçin, markanızı bulun
+            ve ilgili teknik servis rehberine ulaşın.
         </p>
     </div>
 
@@ -277,164 +384,168 @@ footer a {
 
     </section>
 
-    <!-- Google ve ziyaretçiler için açıklayıcı rehber içeriği -->
+    <!-- SEO İÇERİĞİ: KATEGORİ VE MARKA ALANLARININ ALTINDA -->
+
     <section class="seo-content">
 
-        <h2>Türkiye Teknik Servis Rehberi</h2>
+        <h2>Türkiye'nin Marka Bazlı Teknik Servis Rehberi</h2>
 
+        <div class="seo-intro">
+            <p>
+                SUCİ, Türkiye genelinde farklı elektronik cihaz ve ev aleti
+                markalarının teknik servis bilgilerine ulaşmayı kolaylaştıran
+                bağımsız bir rehber platformudur. Telefon teknik servisi,
+                tablet servisi, bilgisayar servisi, televizyon servisi,
+                beyaz eşya servisi ve daha birçok cihaz kategorisini
+                tek bir noktada keşfedebilirsiniz.
+            </p>
+            <p>
+                Önce cihaz kategorinizi, ardından markanızı seçerek
+                ilgili teknik servis rehberine ulaşabilirsiniz.
+            </p>
+        </div>
+
+        <h2>Cihaz Kategorilerine Göre Teknik Servis Bilgileri</h2>
+
+        <div class="seo-grid">
+
+            <article class="seo-card">
+                <h3>📱 Telefon Teknik Servisi</h3>
+                <p>
+                    Apple, Samsung, Xiaomi, Huawei, OPPO, Vivo, TECNO,
+                    Reeder, Infinix, HONOR, Nothing, Motorola, OnePlus,
+                    General Mobile ve diğer telefon markaları için
+                    teknik servis rehberleri.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>📲 Tablet Teknik Servisi</h3>
+                <p>
+                    Samsung, Apple, Xiaomi, Huawei, Lenovo, OPPO, TCL
+                    ve HONOR tablet markalarına yönelik servis
+                    rehberleri, tablet tamiri ve garanti bilgileri.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>💻 Bilgisayar Teknik Servisi</h3>
+                <p>
+                    Apple, ASUS, Lenovo, HP, Dell, Acer, MSI, Huawei,
+                    Samsung, Casper, Monster ve LG bilgisayarlar için
+                    marka bazlı teknik servis rehberi.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>🎧 Kulaklık Teknik Servisi</h3>
+                <p>
+                    Apple, Samsung, Xiaomi, JBL, Huawei, Sony, Bose,
+                    Anker, Soundcore, OPPO, Jabra, Beats ve Marshall
+                    kulaklık servis rehberleri.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>⌚ Akıllı Saat Servisi</h3>
+                <p>
+                    Apple Watch, Samsung Watch, Huawei Watch, Xiaomi,
+                    Amazfit, Garmin, HONOR, OPPO, Fitbit ve diğer
+                    akıllı saat markaları için servis bilgileri.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>⌚ Akıllı Bileklik Servisi</h3>
+                <p>
+                    Xiaomi, Samsung, Huawei, Polar, Garmin, OPPO,
+                    Amazfit ve HONOR akıllı bileklikleri için
+                    teknik servis rehberleri.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>🧹 Robot Süpürge Servisi</h3>
+                <p>
+                    Roborock, Xiaomi, Dreame, Ecovacs, Philips,
+                    iRobot, Dyson ve Kiwi robot süpürge ve akıllı
+                    süpürge markalarının servis rehberleri.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>📺 Televizyon Teknik Servisi</h3>
+                <p>
+                    Samsung, LG, Sony, Philips, TCL, Vestel, Arçelik,
+                    Beko, Grundig, Regal, Sunny, Onvo, Toshiba ve
+                    diğer televizyon markaları için servis rehberi.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>🧊 Beyaz Eşya Servisi</h3>
+                <p>
+                    Arçelik, Beko, Bosch, Siemens, Profilo, Vestel,
+                    Samsung, LG, Miele, Electrolux, Hoover, Haier
+                    ve diğer beyaz eşya markaları için rehber.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>🌬️ Klima Teknik Servisi</h3>
+                <p>
+                    Daikin, Mitsubishi Electric, Mitsubishi Heavy,
+                    Bosch, Arçelik, Beko, Vestel, Samsung, LG, Baymak,
+                    Demirdöküm, Vaillant ve diğer klima markaları.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>🔥 Kombi ve Isıtma Servisi</h3>
+                <p>
+                    Baymak, Demirdöküm, Vaillant, Buderus, Bosch,
+                    Viessmann, E.C.A., Ariston, Ferroli, Daikin,
+                    Warmhaus ve diğer kombi markalarının rehberleri.
+                </p>
+            </article>
+
+            <article class="seo-card">
+                <h3>☕ Küçük Ev Aletleri Servisi</h3>
+                <p>
+                    Philips, Arzum, Fakir, Karaca, Tefal, Bosch,
+                    Siemens, Braun, Arçelik, Beko, Vestel, Homend,
+                    Kiwi, Sinbo ve diğer küçük ev aleti markaları.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="seo-highlight">
+            <h3>Garanti Sorgulama ve Cihaz Durum Sorgulama</h3>
+            <p>
+                Cihazınızın garanti durumu veya teknik servis süreci
+                hakkında bilgi arıyorsanız SUCİ sorgulama merkezini
+                ziyaret edebilirsiniz.
+            </p>
+            <p>
+                <a href="Sorgulama.html">Garanti ve Cihaz Durum Sorgulama Merkezine Git →</a>
+            </p>
+        </div>
+
+        <h2>SUCİ Nedir?</h2>
         <p>
-            SUCİ, farklı elektronik cihaz ve ev aleti markalarının teknik
-            servis bilgilerine ulaşmayı kolaylaştırmak amacıyla hazırlanmış
-            bağımsız bir teknik servis rehberidir. Telefon teknik servisi,
-            tablet servisi, bilgisayar servisi, televizyon servisi ve
-            beyaz eşya servisi gibi farklı alanlarda marka bazlı rehberler
-            sunar.
+            SUCİ, tüketicilerin farklı cihaz ve markalara ait teknik servis
+            bilgilerini daha kolay bulabilmesi amacıyla hazırlanmış
+            bağımsız bir teknik servis rehberidir. Platform; telefon,
+            tablet, bilgisayar, kulaklık, akıllı saat, televizyon,
+            beyaz eşya, klima, kombi ve küçük ev aletleri gibi farklı
+            kategorileri bir araya getirir.
         </p>
-
         <p>
-            Aradığınız markayı ve cihaz kategorisini seçerek ilgili servis
-            rehberine ulaşabilirsiniz. Garanti sorgulama ve cihaz durum
-            sorgulama işlemleri için de sorgulama merkezimize geçebilirsiniz.
-        </p>
-
-        <h3>Telefon Teknik Servis Rehberi</h3>
-        <p>
-            Apple, Samsung, Xiaomi, Huawei, OPPO, Vivo, TECNO, Reeder,
-            Infinix, HONOR, Nothing, Motorola, OnePlus, HMD, General Mobile,
-            Casper, Omix, Hiking, Trident ve Oukitel telefon markalarına
-            yönelik teknik servis rehberlerine ulaşabilirsiniz.
-            Telefon tamiri, cep telefonu servisi, telefon garanti sorgulama
-            ve marka servis bilgileri için Telefonlar kategorisini seçin.
-        </p>
-
-        <h3>Tablet Teknik Servis Rehberi</h3>
-        <p>
-            Samsung, Apple, Xiaomi, Huawei, Lenovo, OPPO, TCL ve HONOR
-            tablet markalarının teknik servis rehberleri bu kategoride
-            yer alır. Tablet teknik servisi, tablet tamiri ve tablet
-            garanti sorgulama konularında ilgili marka sayfasını
-            inceleyebilirsiniz.
-        </p>
-
-        <h3>Bilgisayar Teknik Servis Rehberi</h3>
-        <p>
-            Apple, ASUS, Lenovo, HP, Dell, Acer, MSI, Huawei, Samsung,
-            Casper, Monster ve LG bilgisayar markalarına ait servis
-            rehberlerini bulabilirsiniz. Dizüstü bilgisayar servisi,
-            laptop teknik servisi ve bilgisayar garanti bilgileri için
-            Bilgisayarlar kategorisini kullanabilirsiniz.
-        </p>
-
-        <h3>Kulaklık Teknik Servis Rehberi</h3>
-        <p>
-            Apple, Samsung, Xiaomi, JBL, Huawei, Sony, Bose, Anker,
-            Soundcore, OPPO, Jabra, Beats ve Marshall kulaklık markaları
-            için servis rehberleri sunulur. Kablosuz kulaklık servisi,
-            Bluetooth kulaklık tamiri ve kulaklık garanti bilgileri
-            için Kulaklıklar kategorisini inceleyebilirsiniz.
-        </p>
-
-        <h3>Akıllı Saat Teknik Servis Rehberi</h3>
-        <p>
-            Apple Watch, Samsung Watch, Huawei Watch, Xiaomi Watch,
-            Amazfit, Garmin, HONOR, OPPO, realme, TCL, Fitbit, Mibro
-            ve İMİKİ akıllı saat markalarının servis rehberlerine
-            ulaşabilirsiniz. Akıllı saat tamiri, saat teknik servisi
-            ve garanti bilgileri için bu kategoriyi seçin.
-        </p>
-
-        <h3>Akıllı Bileklik Teknik Servis Rehberi</h3>
-        <p>
-            Xiaomi, Samsung, Huawei, Polar, Garmin, OPPO, Amazfit ve
-            HONOR akıllı bileklik markaları için teknik servis
-            rehberleri bulunur. Akıllı bileklik servisi, fitness
-            bilekliği ve garanti bilgileri için ilgili marka
-            rehberini inceleyebilirsiniz.
-        </p>
-
-        <h3>Robot Süpürge ve Akıllı Süpürge Servis Rehberi</h3>
-        <p>
-            Roborock, Xiaomi, Dreame, Ecovacs, Philips, iRobot, Dyson
-            ve Kiwi akıllı süpürge markalarına yönelik servis
-            rehberlerine ulaşabilirsiniz. Robot süpürge servisi,
-            robot süpürge tamiri ve süpürge garanti bilgileri için
-            Akıllı Süpürgeler kategorisini seçin.
-        </p>
-
-        <h3>Televizyon Teknik Servis Rehberi</h3>
-        <p>
-            Samsung, LG, Sony, Philips, TCL, Vestel, Arçelik, Beko,
-            Grundig, Regal, Sunny, Axen, Onvo, Dijitsu, Toshiba,
-            Panasonic, Sharp, Next, Awox ve Altus televizyon
-            markalarının servis rehberlerini bulabilirsiniz.
-            TV teknik servisi, televizyon tamiri ve televizyon
-            garanti sorgulama konularında ilgili marka sayfasına
-            geçebilirsiniz.
-        </p>
-
-        <h3>Beyaz Eşya Teknik Servis Rehberi</h3>
-        <p>
-            Arçelik, Beko, Bosch, Siemens, Profilo, Vestel, Regal,
-            Altus, Grundig, Samsung, LG, Electrolux, Miele, Hoover,
-            Candy, Haier, Gaggenau, Franke, Teka ve Midea beyaz eşya
-            markalarına yönelik servis rehberlerine ulaşabilirsiniz.
-            Buzdolabı, çamaşır makinesi, bulaşık makinesi ve diğer
-            ev aletleri için marka bazlı servis bilgilerini
-            inceleyebilirsiniz.
-        </p>
-
-        <h3>Klima Teknik Servis Rehberi</h3>
-        <p>
-            Daikin, Mitsubishi Electric, Mitsubishi Heavy Industries,
-            Bosch, Siemens, Arçelik, Beko, Vestel, Samsung, LG, Baymak,
-            Demirdöküm, Vaillant, Toshiba, Panasonic, Fujitsu, Gree,
-            Midea, Haier ve Altus klima markalarının servis
-            rehberlerine ulaşabilirsiniz. Klima teknik servisi,
-            klima bakımı ve klima garanti bilgileri için bu
-            kategoriyi kullanabilirsiniz.
-        </p>
-
-        <h3>Kombi ve Isıtma Sistemleri Servis Rehberi</h3>
-        <p>
-            Baymak, Demirdöküm, Vaillant, Buderus, Bosch, Viessmann,
-            E.C.A., Ariston, Ferroli, Daikin, Airfel, Warmhaus,
-            Alarko, Protherm, Immergas, Termodinamik, Daxom ve
-            Sanica kombi markalarının servis rehberlerini
-            inceleyebilirsiniz. Ayrıca Kumtel, Luxell, UFO, İvigo,
-            Veito, Raks, Minisan, Arçelik ve Beko ısıtıcılar için
-            de ilgili marka rehberlerine ulaşabilirsiniz.
-        </p>
-
-        <h3>Küçük Ev Aletleri Teknik Servis Rehberi</h3>
-        <p>
-            Philips, Arzum, Fakir, Karaca, Tefal, Bosch, Siemens,
-            Braun, Arçelik, Beko, Vestel, Grundig, Homend, Kiwi,
-            Sinbo, Korkmaz, Schafer, De'Longhi, Kenwood ve
-            Russell Hobbs küçük ev aleti markalarına yönelik
-            servis rehberleri sunulur. Kahve makineleri,
-            mutfak aletleri ve diğer küçük ev aletleri için
-            marka bazlı servis bilgilerini inceleyebilirsiniz.
-        </p>
-
-        <h3>Garanti Sorgulama ve Cihaz Durum Sorgulama</h3>
-        <p>
-            Cihazınızın garanti durumu veya teknik servis süreci
-            hakkında bilgi arıyorsanız SUCİ Garanti ve Cihaz
-            Sorgulama Merkezi bağlantısını kullanabilirsiniz.
-            Sorgulama işlemleri için
-            <a href="Sorgulama.html">Garanti ve Cihaz Durum Sorgulama</a>
-            sayfasını ziyaret edin.
-        </p>
-
-        <h3>SUCİ Hakkında</h3>
-        <p>
-            SUCİ, Türkiye'de farklı cihaz kategorileri ve markalar
-            için teknik servis bilgilerine erişimi kolaylaştıran
-            bağımsız bir rehber platformudur. SUCİ doğrudan teknik
-            servis hizmeti verdiğini veya listelenen markaların
-            yetkili servisi olduğunu iddia etmez. Servis işlemleri
-            ve güncel yetkili servis bilgileri için ilgili markanın
-            kendi resmî kanallarından doğrulama yapılması önerilir.
+            SUCİ doğrudan tamir hizmeti verdiğini veya listelenen
+            markaların yetkili servisi olduğunu iddia etmez. Yetkili
+            servis ve güncel işlem bilgileri için ilgili markanın
+            resmî kanallarından doğrulama yapılması önerilir.
         </p>
 
     </section>
